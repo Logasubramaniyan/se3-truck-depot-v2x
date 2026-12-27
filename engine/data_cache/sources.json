@@ -1,0 +1,82 @@
+{
+  "SE3-2026-01-12.json": {
+    "url": "https://www.elprisetjustnu.se/api/v1/prices/2026/01-12_SE3.json",
+    "fetched": "2026-12-27T13:00:17.708790+00:00",
+    "sha256": "7f7710b45c3b9b1320d9844d939bdacdd1cb8a42cf1df0cdf814fa543e61402c"
+  },
+  "SE3-2026-01-13.json": {
+    "url": "https://www.elprisetjustnu.se/api/v1/prices/2026/01-13_SE3.json",
+    "fetched": "2026-12-27T13:00:17.706791+00:00",
+    "sha256": "b4b86f2e7e9a92053470817025872e5b3e43807da3c8c5926cafabd8eb1015a2"
+  },
+  "SE3-2026-01-14.json": {
+    "url": "https://www.elprisetjustnu.se/api/v1/prices/2026/01-14_SE3.json",
+    "fetched": "2026-12-27T13:00:17.749831+00:00",
+    "sha256": "21e6525a8535a32b202fc01ad1a7664e4b80f43114b63e221bea16e098c3a7b6"
+  },
+  "SE3-2026-01-15.json": {
+    "url": "https://www.elprisetjustnu.se/api/v1/prices/2026/01-15_SE3.json",
+    "fetched": "2026-12-27T13:00:17.887106+00:00",
+    "sha256": "0c9ed1b9b9691d0d450e5013f106650aa497c7df91fe7f0f52cc6d579bf46d80"
+  },
+  "SE3-2026-01-16.json": {
+    "url": "https://www.elprisetjustnu.se/api/v1/prices/2026/01-16_SE3.json",
+    "fetched": "2026-12-27T13:00:17.795042+00:00",
+    "sha256": "0a74b37dd8e173d0a5d111358688bb6665d42ee010c88d7fc26f6854af93a9f8"
+  },
+  "SE3-2026-01-17.json": {
+    "url": "https://www.elprisetjustnu.se/api/v1/prices/2026/01-17_SE3.json",
+    "fetched": "2026-12-27T13:00:17.795042+00:00",
+    "sha256": "7866219108dc5a16b5034fd8e0ea087e41bb90644fd0451161ef6ddb2c2cc367"
+  },
+  "SE3-2026-01-18.json": {
+    "url": "https://www.elprisetjustnu.se/api/v1/prices/2026/01-18_SE3.json",
+    "fetched": "2026-12-27T13:00:17.834238+00:00",
+    "sha256": "aa5c90ed81cb646f9bd62d9800caadb040444c413a6e9a27e0ce455748a54ce7"
+  },
+  "winter.json": {
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=59.86&longitude=17.64&start_date=2026-01-11&end_date=2026-01-19&hourly=global_tilted_irradiance&tilt=30&azimuth=0&timezone=GMT",
+    "fetched": "2026-12-27T13:00:17.986641+00:00",
+    "sha256": "0a6e63b20ff08a3803f44a5036f5525fbde0c8fd6b4ec3a8ca328921607040db"
+  },
+  "SE3-2026-07-13.json": {
+    "url": "https://www.elprisetjustnu.se/api/v1/prices/2026/07-13_SE3.json",
+    "fetched": "2026-12-27T13:00:17.887106+00:00",
+    "sha256": "bb212bbf7af8c777b21492dae1f9053216a1e6fb1a053bca175473afa9208e2b"
+  },
+  "SE3-2026-07-14.json": {
+    "url": "https://www.elprisetjustnu.se/api/v1/prices/2026/07-14_SE3.json",
+    "fetched": "2026-12-27T13:00:17.923185+00:00",
+    "sha256": "2b81d0e114a91ccd83f06ae3af94edf19b1b51d2aaa84c2e91f3a7d0006aca91"
+  },
+  "SE3-2026-07-15.json": {
+    "url": "https://www.elprisetjustnu.se/api/v1/prices/2026/07-15_SE3.json",
+    "fetched": "2026-12-27T13:00:17.951244+00:00",
+    "sha256": "f56f1bf5d74251c03b24dae88d67e9cd71d5a0d4fdfb272e47179c47a20949c3"
+  },
+  "SE3-2026-07-16.json": {
+    "url": "https://www.elprisetjustnu.se/api/v1/prices/2026/07-16_SE3.json",
+    "fetched": "2026-12-27T13:00:17.986641+00:00",
+    "sha256": "791edf9162c43ce2097ae35103f642cf4abc72d202a4d14fdd6dca882876fd36"
+  },
+  "SE3-2026-07-17.json": {
+    "url": "https://www.elprisetjustnu.se/api/v1/prices/2026/07-17_SE3.json",
+    "fetched": "2026-12-27T13:00:18.016165+00:00",
+    "sha256": "b79c39cffe85c6e283a7e6582bb782d98152411aab56dbbf5dcd410f1b4b80f6"
+  },
+  "SE3-2026-07-18.json": {
+    "url": "https://www.elprisetjustnu.se/api/v1/prices/2026/07-18_SE3.json",
+    "fetched": "2026-12-27T13:00:18.027811+00:00",
+    "sha256": "0e80dcd4568089f1b00d095f21a917d5b93242d07be21ad9a6ae7ed13940d840"
+  },
+  "SE3-2026-07-19.json": {
+    "url": "https://www.elprisetjustnu.se/api/v1/prices/2026/07-19_SE3.json",
+    "fetched": "2026-12-27T13:00:18.211349+00:00",
+    "sha256": "794bbd1efd4b79b9929541ce99f70fb3dc3df28cdc372988379361039b2c5c89"
+  },
+  "summer.json": {
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=59.86&longitude=17.64&start_date=2026-07-12&end_date=2026-07-20&hourly=global_tilted_irradiance&tilt=30&azimuth=0&timezone=GMT",
+    "fetched": "2026-12-27T13:00:18.145141+00:00",
+    "sha256": "ed72142cb69b3d811fe2434742329902d08f04e9aef8d8c5837eedf4c98aff37"
+  }
+}

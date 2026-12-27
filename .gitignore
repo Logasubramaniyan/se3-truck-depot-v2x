@@ -1,0 +1,11 @@
+__pycache__/
+.pytest_cache/
+.venv/
+node_modules/
+dist/
+.tools/
+.cloudflare/
+*.log
+__work__/
+.wrangler/
+.ruff_cache/

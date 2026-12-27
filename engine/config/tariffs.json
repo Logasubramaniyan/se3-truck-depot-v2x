@@ -1,0 +1,6 @@
+{
+  "Vattenfall-like": [50,85,0.10,0.42],
+  "Ellevio-like": [94,95,0.094,0.42],
+  "High congestion": [125,140,0.16,0.55],
+  "reserve": {"up": 5.5, "down": 3.5, "fx": 11.0, "minimum_kw": 100}
+}

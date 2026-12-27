@@ -1,0 +1,2 @@
+engine/data_cache/*.json -text
+engine/data_cache/sources.json text eol=lf

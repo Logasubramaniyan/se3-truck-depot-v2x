@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 176">
+<defs>
+<pattern id="grid" width="56" height="28" patternUnits="userSpaceOnUse"><path d="M0 0 56 28M56 0 0 28" stroke="#bfded5" stroke-width=".7"/></pattern>
+<pattern id="panels" width="21" height="15" patternUnits="userSpaceOnUse"><rect width="21" height="15" fill="#326776" stroke="#a8d7dc" stroke-width="1"/><path d="M7 0v15M14 0v15" stroke="#6b9aa6" stroke-width=".45"/></pattern>
+<linearGradient id="fade"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".32" stop-color="#fff"/></linearGradient><mask id="m"><rect width="510" height="176" fill="url(#fade)"/></mask>
+<g id="tree"><path d="M0 0v-30" stroke="#507c72" stroke-width="3"/><path d="M-12-9 0-48 12-9 0-4" fill="#79b8a0"/><path d="M0-48 12-9 0-4" fill="#398c80"/></g>
+<g id="wheel"><ellipse rx="9" ry="12" fill="#143746"/><ellipse rx="5" ry="7" fill="#a9c5c6"/><ellipse rx="2.5" ry="4" fill="#426675"/></g>
+<g id="truck"><path fill="#79a89f" opacity=".42" d="M-5 72 105 17 166 48 53 106Z"/>
+<path d="M6 48 109 1 152 24 48 73v20L6 72" fill="#204554"/>
+<path d="M48 72 152 24v24L48 94" fill="#183c48"/>
+<g transform="translate(61 88) skewY(-21)"><use href="#wheel"/></g>
+<g transform="translate(123 58) skewY(-21)"><use href="#wheel"/></g>
+<g transform="translate(143 48) skewY(-21)"><use href="#wheel"/></g>
+<path d="M36 6 115-33 159-11 79 29Z" fill="#fff"/>
+<path d="M36 6 79 29v46L36 53" fill="#cfe4df"/>
+<path d="M79 29 159-11v47L79 76" fill="#8fc2bf"/>
+<path d="M82 31 156-6v39L82 70" fill="#b4d9d4"/>
+<path d="m125 13-14 23 10-5-3 15 13-24-9 5z" fill="#007f70"/>
+<path d="M1 33 12 21 32 12 74 33 49 56" fill="white"/>
+<path d="M2 32 47 54v39L1 71" fill="#f3fbfb"/>
+<path d="M47 54 74 32v39l-15 6-7 12-5 4" fill="#6ba6a5"/>
+<path d="M5 37 44 56v16L4 53z" fill="#25495a"/>
+<path d="M50 56 67 42v14L50 71" fill="#163a49"/>
+<path d="m3 62 41 20v6L3 68" fill="#218c81"/>
+<path d="m5 56 35 17" stroke="#82bfb8" stroke-width="3"/>
+<path d="M79 79 108 65v10L79 90" fill="#e1edeb"/>
+</g></defs>
+<rect width="510" height="176" fill="url(#grid)" mask="url(#m)"/>
+<use href="#tree" x="462" y="78"/><use href="#tree" x="490" y="94"/>
+<path d="M190 82 340 9 464 71 314 146" fill="#c0dcd2"/>
+<path d="M223 42 341 1 440 48 322 92" fill="#fafdfa"/>
+<path d="M223 42 322 92v45L223 88" fill="#f9fdfb"/>
+<path d="M322 92 440 48v44l-118 45" fill="#86b4b1"/>
+<path d="M330 96 365 83v37l-35 13M372 80 407 67v37l-35 13" fill="#315966"/>
+<g transform="matrix(.92 .46 -1 .35 341 5)"><rect width="100" height="108" fill="url(#panels)"/></g>
+<use href="#tree" x="214" y="85"/><use href="#tree" x="191" y="96"/>
+<use href="#truck" transform="translate(300 91) scale(.73)"/>
+<use href="#truck" transform="translate(115 74) scale(1.02)"/>
+<path d="M266 130v-24l10-5 14 7v24l-10 5z" fill="#096863"/>
+<path d="m266 106 14 7v24l-14-7" fill="#14a092"/><path d="M268 111l10 5v5l-10-5" fill="#dcff9d"/>
+<path d="M266 119c-13 30-23-9-24-16" stroke="#245361" stroke-width="2.5" fill="none"/>
+<use href="#tree" x="452" y="139"/></svg>

@@ -1,0 +1,43 @@
+name: Verify and deploy
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: se3-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: python -m pip install -r engine/requirements.txt
+      - run: python -m engine.export
+        env:
+          OPENBLAS_NUM_THREADS: "1"
+      - run: npm ci && npm run build && npm run smoke
+        working-directory: web
+      - name: Publish verified static build
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        working-directory: web
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::notice::Build verified. Configure Cloudflare repository secrets to enable automatic deployment."
+            exit 0
+          fi
+          npm exec --yes --package=cf@1.0.0-rc.7 -- cf deploy dist --dry-run
+          npm exec --yes --package=cf@1.0.0-rc.7 -- cf deploy dist
