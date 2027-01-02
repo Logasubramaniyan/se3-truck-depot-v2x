@@ -643,7 +643,7 @@ li {
 @media (max-width: 600px) {
   nav {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 2px;
   }
   nav a {
@@ -671,4 +671,34 @@ summary {
   cursor: pointer;
   color: #006d65;
   font-weight: 600;
+}
+
+.hub .tabs,
+.hub .row {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.hub .finding {
+  font-weight: 600;
+  background: #e6f5f1;
+  color: #075d51;
+  padding: 14px 18px;
+  border-radius: 8px;
+  max-width: none;
+}
+.hub .table {
+  margin: 16px 0;
+}
+.hub a {
+  font-size: 14px;
+  font-weight: 600;
+}
+.hub .tabs button {
+  flex: none;
+}
+.hub select {
+  padding: 9px 12px;
+  border: 1px solid #ccd9dd;
+  background: white;
+  border-radius: 8px;
 }

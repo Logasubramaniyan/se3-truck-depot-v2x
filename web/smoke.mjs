@@ -102,6 +102,7 @@ try {
       "/economics",
       "/resilience",
       "/methodology",
+      "/hub",
     ].entries()) {
       await page.goto(url + path, { waitUntil: "domcontentloaded" });
       await page
@@ -165,6 +166,51 @@ try {
         await page.locator(".econ select").selectOption("Ellevio-like");
         await page.locator("input").first().press("ArrowRight");
         await page.getByText("Reset").click();
+      }
+      if (i === 5) {
+        for (const season of ["winter", "summer"]) {
+          await page.getByLabel("Study week").selectOption(season);
+          for (const name of [
+            "Feeder",
+            "Sharing",
+            "Flexibility",
+            "Forecasts",
+            "Battery",
+          ]) {
+            await page.getByRole("button", { name, exact: true }).click();
+            if (name === "Feeder")
+              for (const target of ["Cost only", "33%", "67%", "Minimum peak"])
+                await page
+                  .getByRole("button", { name: target, exact: true })
+                  .click();
+            if (name === "Flexibility")
+              for (const duration of ["15", "20", "30", "60", "120", "240"])
+                await page.getByLabel("Call duration").selectOption(duration);
+            await page.locator(".hub canvas").waitFor();
+            assert((await page.locator(".hub tbody tr").count()) >= 3);
+            assert(
+              !/NaN|undefined/.test(await page.locator(".hub").innerText()),
+            );
+            assert(
+              await page.evaluate(
+                () => document.documentElement.scrollWidth <= innerWidth + 1,
+              ),
+            );
+          }
+        }
+        const dl = page.waitForEvent("download");
+        await page.getByText("Download both weeks").click();
+        const studies = JSON.parse(
+          fs.readFileSync(await (await dl).path(), "utf8"),
+        );
+        for (const s of Object.values(studies)) {
+          assert.equal(s.trials.length, 18);
+          assert.equal(s.grid.external.length, 672);
+          assert.equal(Object.keys(s.events).length, 6);
+          for (const m of Object.values(s.events))
+            for (const calls of Object.values(m))
+              assert.equal(calls.length, 24);
+        }
       }
       if (i === 4) {
         assert.equal(await page.locator(".katex").count(), 6);

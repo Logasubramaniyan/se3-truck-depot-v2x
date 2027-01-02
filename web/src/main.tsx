@@ -26,13 +26,22 @@ import { names, colors, getRuns, fmt, csv, labels, wears } from "./types";
 import type { Manifest, Bundle, Season } from "./types";
 import { Economics, Resilience, Dispatch } from "./Views";
 const Method = lazy(() => import("./Method"));
-const paths = ["/", "/dispatch", "/economics", "/resilience", "/methodology"];
+const Hub = lazy(() => import("./Hub"));
+const paths = [
+  "/",
+  "/dispatch",
+  "/economics",
+  "/resilience",
+  "/methodology",
+  "/hub",
+];
 const titles = [
   "Overview",
   "Dispatch",
   "Economics",
   "Resilience & MPC",
   "Methodology",
+  "Research lab",
 ];
 const icons = [
   LayoutDashboard,
@@ -40,6 +49,7 @@ const icons = [
   Wallet,
   ShieldCheck,
   BookOpen,
+  SlidersHorizontal,
 ];
 const repo = "https://github.com/Logasubramaniyan/se3-truck-depot-v2x";
 const page = () =>
@@ -167,6 +177,7 @@ function App({ meta }: { meta: Manifest }) {
                       "Economics",
                       "Resilience",
                       "Methods",
+                      "Lab",
                     ][i]
                   }
                 </div>
@@ -221,7 +232,12 @@ function App({ meta }: { meta: Manifest }) {
         ) : (
           <h1>{titles[tab]}</h1>
         )}
-        {tab !== 4 && (
+        {tab === 0 && (
+          <button className="link" onClick={() => go(5)}>
+            Explore five research studies <ChevronRight size={16} />
+          </button>
+        )}
+        {tab < 4 && (
           <section className="controls">
             <label>
               <span>
@@ -294,7 +310,11 @@ function App({ meta }: { meta: Manifest }) {
             </label>
           </section>
         )}
-        {tab === 4 ? (
+        {tab === 5 ? (
+          <Suspense fallback="Loading studies�">
+            <Hub season={season} change={S} w={w} />
+          </Suspense>
+        ) : tab === 4 ? (
           <Suspense fallback="Loading methodology…">
             <Method meta={meta} />
           </Suspense>

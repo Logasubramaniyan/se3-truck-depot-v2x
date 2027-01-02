@@ -21,6 +21,14 @@ The simulated Wednesday outage runs from 07:00 to 11:00. All trucks are away by 
 
 The rolling V1G benchmark costs 41,033.35 SEK with accurate 24-hour prices and 41,750.27 SEK with seeded forecast noise. The 716.92 SEK difference isolates the noise effect in one simulation. The gap to full foresight also reflects terminal constraints. No annual savings or qualification for reserve markets are inferred.
 
+## Research lab
+
+[Explore five experiments](https://se3-truck-depot-v2x.logasubramaniyan-rs.workers.dev/hub) · [Methods, equations and related papers](docs/experiments.md)
+
+The extension compares feeder demand, energy sharing between three operators, 576 individual activation windows, 36 paired overnight trials and battery wear under a road-load model. In January, targeting the lowest combined feeder peak added 3,689 SEK to the depot bill. A separate buffered charging test met all 180 departure targets at a 400 kW limit. Both are simulations.
+
+![Feeder comparison](docs/hub-1440.png)
+
 ## Reproduce
 
 Use Python 3.11 in a virtual environment and Node 24 with npm. Chrome is needed for smoke tests. The cached data and checked-in schedules support offline runs after dependency installation.
@@ -29,6 +37,7 @@ Use Python 3.11 in a virtual environment and Node 24 with npm. Chrome is needed 
 python -m pip install -r engine/requirements.txt
 python -m pytest -q
 python -m engine.export
+python -m engine.hub
 cd web
 npm ci
 npm run build
@@ -48,7 +57,7 @@ flowchart LR
   F --> G[Cloudflare Worker assets]
 ```
 
-The exporter runs pytest first, validates all 216 distinct dispatches and four rolling runs, then writes a manifest and 12 scenario files. Immediate and V1G results are shared across wear and storage selections. Full combined data is approximately 0.85 MB gzipped. The browser requests the selected season and connection only, with both outage states.
+The exporter runs pytest first, validates all 216 distinct dispatches and four rolling runs, then writes a manifest and 12 scenario files. Immediate and V1G results are shared across wear and storage selections. Baseline data is approximately 0.85 MB gzipped. The browser requests the selected season and connection only, with both outage states.
 
 - [Assumptions, economics, verification and limitations](DECISIONS.md)
 - [Input URLs, retrieval times and checksums](engine/data_cache/sources.json)
@@ -58,7 +67,7 @@ The exporter runs pytest first, validates all 216 distinct dispatches and four r
 
 ## Data refresh and deployment
 
-Run `python -m engine.fetch_data` from the root to refresh the snapshot using curl, then rerun the exporter. Keep the original snapshot when comparing model changes. Run `python -m engine.pvgis` for an optional historical solar comparison. PVGIS reported maintenance at the time of this release. The comparison never replaces weather for the 2026 weeks.
+Run `python -m engine.fetch_data` from the root to refresh the snapshot using curl, then rerun both exporters. Keep the original snapshot when comparing model changes. Run `python -m engine.pvgis` for an optional historical solar comparison. PVGIS reported maintenance at the time of this release. The comparison never replaces weather for the 2026 weeks.
 
 The project uses the cf CLI and [cloudflare.config.ts](web/cloudflare.config.ts). For direct deployment from web after verification, run `cf deploy dist --dry-run` and `cf deploy dist`. This creates a static Worker with SPA fallback. The [workflow](.github/workflows/deploy.yml) verifies pushes and pull requests. Add CLOUDFLARE_ACCOUNT_ID and a scoped CLOUDFLARE_API_TOKEN to GitHub Actions repository secrets to enable publishing from main. The currently published site works independently of these secrets.
 

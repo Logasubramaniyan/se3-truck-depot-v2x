@@ -76,6 +76,9 @@ def optimize(w, wear, bidirectional, reserve=False):
     shed = var(n, 0, np.where(w.grid == 0, np.maximum(0, w.base - w.pv), 0), VOLL * DT)
     pv = var(n, 0, w.pv)
     peak = var(2, w.floor, max(w.grid), w.peaks)
+    base = np.broadcast_to(w.base, n)
+    if hasattr(w, "external"):
+        feeder = var(1, 0, w.ceiling, w.penalty)[0]
     ch = var((v, n), 0, w.power * w.parked)
     dis = var((v, n), 0, w.power * w.parked * bidirectional, wear * DT)
     lo = np.where(w.dep, w.target[:, None], w.lo[:, None])
@@ -99,10 +102,12 @@ def optimize(w, wear, bidirectional, reserve=False):
             [(grid[t], 1), (sell[t], -1), (pv[t], 1), (shed[t], 1)]
             + [(j, -1) for j in ch[:, t]]
             + [(j, 1) for j in dis[:, t]],
-            w.base,
+            base[t],
             True,
         )
         constraint([(grid[t], 1), (peak[0], -1)], 0)
+        if hasattr(w, "external"):
+            constraint([(grid[t], 1), (sell[t], -1), (feeder, -1)], -w.external[t])
         if w.high[t]:
             constraint([(grid[t], 1), (peak[1], -1)], 0)
         for i in range(v):
@@ -217,7 +222,7 @@ def score(w, d, mode, wear):
         "truckOut": DT * d["dis"][:10].sum(),
         "revenue": revenue,
         "lost": lost,
-        "ready": 100 * ready.mean(),
+        "ready": 100 * ready.mean() if ready.size else None,
         "dispatch": d,
     }
 
